@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="st.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#home">Home</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Home Section -->
+  <section id="home">
+    <div class="home-text">
+      <h1>I'm <span class="highlight">Vignesh</span></h1>
+      <h2>A Passionate UX/UI Designer</h2>
+      <p>A fresher Designer with skills in HTML,CSS & JavaScript</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="circle">
+      <img src="bgimg.png" alt="Profile photo of Vignesh">
+    </div>
+    <div class="about-text">
+      <h1>About Me</h1>
+      <p>
+        I am Vignesh from Karamadai. I have completed <b>B.Com PA (Professional Accounting)</b>
+        at Kongunadu Arts & Science College, Coimbatore.
+        I have 2 years of experience in the accounts field, working at Sun Alloys.
+        I have developed skills in <b>HTML, CSS, JavaScript, Bootstrap, and AngularJS</b>.
+        I am also proficient in <b>MS Office, Excel, and Tally</b>.
+        I am a quick learner, detail-oriented, and motivated to apply my technical knowledge
+        and problem-solving abilities in a dynamic work environment that encourages growth
+        and innovation.
+      </p>
+    </div>
+  </section>
+
+
+<!--Skill Section-->
+ 
+<section id="skills">
+    <h1 class="section-title">My Skills</h1>
+
+    <div class="skills-carousel">
+        <div class="skill-card active">
+            <h2>HTML</h2>
+            <p>Markup language used to structure web content.</p>
+        </div>
+        <div class="skill-card">
+            <h2>CSS</h2>
+            <p>Style sheet language used to design the web pages.</p>
+        </div>
+        <div class="skill-card">
+            <h2>JavaScript</h2>
+            <p>Programming language to make web pages interactive.</p>
+        </div>
+        <div class="skill-card">
+            <h2>Bootstrap</h2>
+            <p>CSS framework to build responsive websites quickly.</p>
+        </div>
+        <div class="skill-card">
+            <h2>Angular JS</h2>
+            <p>JavaScript framework for building dynamic web apps.</p>
+        </div>
+    </div>
+
+    <div class="carousel-buttons">
+        <button id="prev">Previous</button>
+        <button id="next">Next</button>
+    </div>
+</section>
+
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="contact-container">
+    <h1 class="section-title">Contact Me</h1>
+    <p class="contact-text">
+      You can reach me anytime using the details below:
+    </p>
+
+    <div class="contact-info">
+      <p><strong>Email:</strong> <a href="mailto:msvicky904@gmail.com">msvicky904@gmail.com</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+918870719627">+91 88707 19627</a></p>
+      <p><strong>Address:</strong><br>
+        Senniveeram Palayam,<br>
+        Chikkaram Palayam Post,<br>
+        Karamadai – 641104
+      </p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Your HTML here (skills section, buttons, etc.) -->
+
+<script>
+const cards = document.querySelectorAll(".skill-card");
+const nextBtn = document.getElementById("next");
+const prevBtn = document.getElementById("prev");
+let current = 0;
+
+function showCard(index) {
+    cards.forEach((card, i) => {
+        card.classList.remove("active");
+        if (i === index) card.classList.add("active");
+    });
+}
+
+nextBtn.addEventListener("click", () => {
+    current = (current + 1) % cards.length;
+    showCard(current);
+});
+
+prevBtn.addEventListener("click", () => {
+    current = (current - 1 + cards.length) % cards.length;
+    showCard(current);
+});
+
+// Initialize first card
+showCard(current);
+</script>
+</body>
+
+</html>
